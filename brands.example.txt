@@ -1,0 +1,8 @@
+# brands.txt — one clone per line:  NAME|BUNDLE_ID|ICON_PNG|TRAY_PNG
+# ICON_PNG = pre-composed tile (see make-tiles.py). TRAY_PNG optional (iTerm2 only).
+# Bring your own icons — the example logos below are third-party trademarks
+# and are NOT shipped in this repo (see README).
+
+Kiro|com.you.kiroterm|icons/kiro-tile.png|icons/kiro.png
+Codex|com.you.codexterm|icons/codex-tile.png|icons/codex.png
+Copilot|com.you.copilotterm|icons/copilot-tile.png|icons/copilot.png

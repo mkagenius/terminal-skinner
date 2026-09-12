@@ -1,0 +1,17 @@
+# Third-party logo glyphs & composed tiles — bring your own; don't commit trademarks
+icons/*.png
+icons/*.icns
+
+# user's personal brands file (keep brands.example.txt)
+brands.txt
+
+# local build/test output
+out/
+*.app/
+
+# macOS cruft
+.DS_Store
+
+# python
+__pycache__/
+*.pyc
