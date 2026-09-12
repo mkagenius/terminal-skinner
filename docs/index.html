@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>terminal-skinner</title>
+<meta name="description" content="Make multiple personal-use clones of a macOS terminal app, each with its own name, icon, and bundle identifier.">
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --fg: #e6edf3;
+    --muted: #8b949e;
+    --line: #30363d;
+    --accent: #a371f7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 2rem;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+  .tagline {
+    color: var(--muted);
+    margin: 0 auto 48px;
+    max-width: 34rem;
+    font-size: 1.05rem;
+  }
+
+  /* --- tree --- */
+  .tree { margin: 40px 0 8px; }
+  .node img {
+    width: 88px;
+    height: 88px;
+    border-radius: 20px;
+    display: block;
+    margin: 0 auto;
+  }
+  .node .label {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .parent { display: inline-block; }
+
+  .connector {
+    width: 2px;
+    height: 32px;
+    background: var(--line);
+    margin: 16px auto 0;
+  }
+  .branches {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    position: relative;
+    margin-top: 0;
+    padding-top: 32px;
+  }
+  /* horizontal bar spanning the children */
+  .branches::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 32px;
+    background: var(--line);
+    transform: translateX(-50%);
+  }
+  .child { position: relative; padding-top: 32px; }
+  .child::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 32px;
+    background: var(--line);
+    transform: translateX(-50%);
+  }
+  .child img { width: 76px; height: 76px; }
+
+  /* --- explainer --- */
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin: 56px auto 0;
+    text-align: left;
+    max-width: 560px;
+  }
+  .card p { margin: 0 0 14px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: var(--fg); }
+  code {
+    background: #0d1117;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 0.85em;
+    color: var(--accent);
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .cta { margin-top: 40px; }
+  .cta a {
+    display: inline-block;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: var(--fg);
+    background: var(--panel);
+  }
+  .cta a:hover { border-color: var(--accent); text-decoration: none; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>terminal-skinner</h1>
+    <p class="tagline">
+      Make multiple personal-use clones of a macOS terminal app &mdash; each with its own
+      name, icon, and bundle identifier &mdash; so they install side by side and keep their
+      own preferences.
+    </p>
+
+    <div class="tree">
+      <div class="parent node">
+        <img src="iterm.png" alt="iTerm2">
+        <div class="label">iTerm2 (source)</div>
+      </div>
+
+      <div class="connector"></div>
+
+      <div class="branches">
+        <div class="child node">
+          <img src="kiro.png" alt="Kiro clone">
+          <div class="label">Kiro</div>
+        </div>
+        <div class="child node">
+          <img src="codex.png" alt="Codex clone">
+          <div class="label">Codex</div>
+        </div>
+        <div class="child node">
+          <img src="copilot.png" alt="Copilot clone">
+          <div class="label">Copilot</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p>
+        <strong>What is this?</strong> A tiny set of scripts that copies a macOS app you
+        already have installed (built for iTerm2), rebrands the copy, and ad-hoc re-signs
+        it so macOS will launch it. No fork, no build toolchain.
+      </p>
+      <p>
+        Each clone gets a unique bundle id, so macOS treats it as a distinct app with its
+        own preferences domain &mdash; their themes and profiles never collide. Spin up one
+        lightweight, differently-branded terminal per tool (e.g. one per AI coding agent)
+        that sits next to whatever you already use.
+      </p>
+      <p>
+        <code>./clone-terminal.sh --name "Kiro" --id com.you.kiroterm --icon icons/kiro-tile.png --tray icons/kiro.png</code>
+      </p>
+    </div>
+
+    <div class="cta">
+      <a href="https://github.com/mkagenius/terminal-skinner">View on GitHub &rarr;</a>
+    </div>
+
+    <footer>
+      Personal use only. The Kiro, Codex, and Copilot names/logos are third-party
+      trademarks, shown only to illustrate what the tool does. MIT licensed.
+    </footer>
+  </div>
+</body>
+</html>
