@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run Claude Code with a separate configuration directory.
+export CLAUDE_CONFIG_DIR="${HOME:?HOME must be set}/.claude-codex"
+exec claude "$@"

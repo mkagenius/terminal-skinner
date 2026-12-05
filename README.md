@@ -47,6 +47,21 @@ Each clone lands in `/Applications`. If a Dock icon looks stale, log out/in once
 (macOS caches icons aggressively — the script already gives each clone a unique
 icon filename and removes the app's `Assets.car` to minimize this).
 
+## Use a separate Claude Code profile
+
+With Claude Code installed, run `./claude-codex` from this checkout in any terminal.
+It starts `claude` with `~/.claude-codex` as its configuration directory and forwards
+any arguments. To use a second account, sign in to that account from this profile.
+
+To run the command from any directory, copy it to a directory on your `PATH`.
+For example, if `~/.local/bin` is on your `PATH`:
+
+```sh
+mkdir -p "$HOME/.local/bin"
+install -m 755 claude-codex "$HOME/.local/bin/claude-codex"
+claude-codex
+```
+
 ## How it works
 
 For each clone the script:

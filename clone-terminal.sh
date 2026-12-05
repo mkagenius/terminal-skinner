@@ -8,7 +8,7 @@
 # other and with your existing terminal.
 #
 # Usage:
-#   ./clone-terminal.sh --name "FoxTerm" --id "com.manish.foxterm" [options]
+#   ./clone-terminal.sh --name "FoxTerm" --id "com.example.foxterm" [options]
 #
 # Options:
 #   --name   NAME     Display name of the clone (required)
