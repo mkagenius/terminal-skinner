@@ -1,5 +1,7 @@
 # terminal-skinner
 
+We don’t need an agent orchestrator. iTerm2 is enough.
+
 [![@mkagenius on Twitter](docs/twitter-badge.svg)](https://twitter.com/mkagenius)
 
 Make multiple **personal-use clones of a macOS app** (built for **iTerm2**), each with its
