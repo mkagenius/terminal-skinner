@@ -1,5 +1,7 @@
 # terminal-skinner
 
+Follow [@mkagenius](https://x.com/mkagenius) on X.
+
 Make multiple **personal-use clones of a macOS app** (built for **iTerm2**), each with its
 own name, Dock/Finder icon, menu-bar (tray) icon, and bundle identifier — so they install
 side by side and coexist with your real terminal, each keeping its own preferences.
